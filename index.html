@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
-<meta name="wardrobe-version" content="dfa83e640f458a5c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="wardrobe-version" content="6543f1557c430f22">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="theme-color" content="#faf9f6">
 <meta name="apple-mobile-web-app-title" content="Гардеробная">
@@ -347,6 +347,15 @@ body.on-rack header button,#openRack{display:inline-flex;min-height:44px;justify
 #rail{height:clamp(5px,.55vw,9px);background:var(--metal);border-radius:50px;top:9.5%;left:3%;right:3%;position:absolute;box-shadow:0 5px 10px -2px #36352f45,0 1px 2px #6b625832}
 #rail:before,#rail:after{content:'';position:absolute;top:-50%;bottom:-50%;width:1%;min-width:9px;background:linear-gradient(90deg,#999b9a,#fff 42%,#888a84);border:1px solid #8889;border-radius:3px}
 #rail:before{left:0}#rail:after{right:0}
+#rackStage:not(.shelf){
+ --metal:linear-gradient(#999891 0%,#d4d3ca 12%,#fff 25%,#efede9 32%,#bebdb6 38%,#92928c 51%,#5b5b55 71%,#aaa9a1 90%,#676863 100%);
+ background:linear-gradient(to bottom,#7f725915,transparent 12%,transparent 84%,#8773550c),
+  radial-gradient(ellipse at 49% 23%,#fff 7%,#f7f6f1 61%,#eceae4 100%);
+}
+#rackStage:not(.shelf) #rail{box-shadow:inset 0 1px #6e695d70,0 1px 1px #3e3a343d,0 6px 9px #584a3727}
+#rackStage:not(.shelf):before{content:'';position:absolute;pointer-events:none;inset:0;
+ background:radial-gradient(ellipse 23% 2.4% at 50% 95%,#72634f1e,transparent),
+  radial-gradient(ellipse 58% 4.8% at 50% 88%,#675d4d12,transparent)}
 #plank{position:absolute;top:75%;left:1.8%;right:1.8%;height:13px;background:linear-gradient(0deg,#9d8972,#c6b398 80%,#f4e5d1);border-radius:1px;box-shadow:0 10px 19px #61584636,0 2px 2px #52412a20}
 #plank:before{content:'';position:absolute;left:0;right:0;transform-origin:bottom;bottom:100%;height:34px;background:linear-gradient(#d4c8b7,#f4ebdf);clip-path:polygon(3% 0,97% 0,100% 100%,0 100%)}
 #rail,#plank{transition:opacity .3s}
@@ -365,7 +374,7 @@ body.on-rack header button,#openRack{display:inline-flex;min-height:44px;justify
 .rack-item[data-kind="shelf"] .rack-image{filter:drop-shadow(1px 3px 2px #231f193d) drop-shadow(3px 8px 9px #56504325)}
 .rack-item[data-kind="shelf"] .rack-spin:before{content:'';position:absolute;left:5%;right:5%;bottom:0;height:8%;border-radius:50%;background:#36250e57;filter:blur(6px)}
 #rackStage.dragging,#rackStage.dragging .rack-item{cursor:grabbing}
-#rackStage.settling .rack-item{--time:.21s;--ease:cubic-bezier(.22,.73,.27,1)}
+#rackStage.settling .rack-item{--time:var(--glide,.21s);--ease:cubic-bezier(.22,.73,.27,1)}
 #rackStage:is(.dragging,.setup) :is(.rack-item,.rack-spin,.rack-hook){transition:none}
 #rackInfo{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;max-width:610px;gap:8px;margin:17px auto 0;text-align:center}
 #rackInfo button,.rack-heart{height:46px;width:46px;border:1px solid #d1d5d5;border-radius:50%;display:grid;place-items:center;justify-self:center}
@@ -541,7 +550,202 @@ body.on-rack header h1{width:auto;white-space:nowrap}
 @media(min-width:641px) and (max-width:1100px){
  #pieces:is([data-total="6"],[data-total="7"]){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* Дубовые кромки и общая задняя стенка шкафа */
+#shelfSpace{
+ --lip:clamp(7px,.8vw,11px);
+ --wood:repeating-linear-gradient(179deg,#673a1517 0px,transparent 1px 3px),
+  linear-gradient(#f2d7b4,#c99c70 19%,#bc9067 67%,#a6754b 94%,#755336);
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 5px;
+ margin:10px auto 0;overflow:hidden;border-radius:9px;
+ background:linear-gradient(90deg,#a77951,#d6b089 1%,#bf976e 98%,#926744);
+ padding:5px 5px 0;box-shadow:0 2px 3px #33231220,0 8px 19px -12px #5e412679;
+ user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent
+}
+.shelf-tier{
+ position:relative;isolation:isolate;min-width:0;
+ --floor:clamp(16px,2.9vh,25px);
+ background:radial-gradient(ellipse at 50% 15%,#fffefa 4%,#f6f2ea 62%,#e6dece),
+ #f6f2ea;box-shadow:inset 0 12px 16px -10px #56381966,inset 0 0 8px #714c282b;
+ padding-bottom:var(--lip)
+}
+.shelf-tier:before,.shelf-tier:after{content:'';position:absolute;pointer-events:none}
+.shelf-tier:before{
+ inset:auto 0 var(--lip);height:var(--floor);
+ background:linear-gradient(#b89e7f,#d9c6ae 10%,#ead8c1 70%,#f0e1ce);
+ clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%)
+}
+.shelf-tier:after{left:-3px;right:-3px;bottom:0;height:var(--lip);background:var(--wood);box-shadow:inset 0 1px #fff7e3aa}
+.shelf-tier h3{
+ position:absolute;left:18px;top:10px;margin:0;display:flex;gap:8px;align-items:center;
+ font-family:inherit;font-weight:600;font-size:12px;line-height:18px;
+ color:#5f4935;text-transform:uppercase;letter-spacing:.11em
+}
+.shelf-tier h3 span{font-weight:400;letter-spacing:.04em;color:#775c41}
+.shelf-tier h3 span:before{content:'·';margin-right:8px}
+.shelf-shoes,.shelf-glasses{grid-column:1/-1}
+.shelf-run{
+ position:relative;display:flex;justify-content:safe center;align-items:stretch;min-width:0;
+ overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+ scrollbar-width:none;height:clamp(110px,16svh,182px);padding:28px 5px 0
+}
+.shelf-run::-webkit-scrollbar{display:none}
+.shelf-shoes .shelf-run{height:clamp(133px,19svh,210px)}
+.shelf-glasses .shelf-run{height:clamp(89px,13svh,147px)}
+.shelf-item{
+ position:relative;display:block;min-width:0;flex:0 0 100%;max-width:222px;
+ scroll-snap-align:center;outline-offset:-3px;isolation:isolate;
+ padding:4px 7% calc(var(--floor)*.42)
+}
+.shelf-glasses .shelf-item{flex-basis:33.3333%;max-width:25%;padding-inline:2%}
+.shelf-shoes .shelf-item{flex:1 0 12.5%;max-width:none;padding-inline:.85%}
+.shelf-item img{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;
+ filter:drop-shadow(0 2px 1px #32200d2a) drop-shadow(3px 4px 4px #49321b26);
+ transform-origin:50% 100%;transition:transform .24s ease}
+.shelf-item:before,.shelf-item:after{content:'';position:absolute;pointer-events:none}
+.shelf-item:before{height:14%;bottom:calc(var(--floor)*.15);left:7%;right:7%;
+ background:radial-gradient(ellipse,#47322155 4%,#76553526 45%,transparent 69%)}
+.shelf-item:after{bottom:1px;left:30%;right:30%;height:4px;border-radius:3px;
+ background:#885315;box-shadow:0 1px #ffedd1;opacity:0;transform:scaleX(.35);transition:transform .2s,opacity .2s}
+.shelf-item[aria-pressed=true]:after{opacity:1;transform:none}
+.shelf-item[aria-pressed=true]{background:radial-gradient(ellipse at bottom,#e7b77855,transparent 73%)}
+.shelf-item[aria-pressed=true] img{transform:scale(1.045)}
+@media(hover:hover){.shelf-item:hover img{transform:translateY(-3px) scale(1.04)}}
+@media(max-width:740px){
+ #shelfSpace{margin:7px -6px 0;gap:0 3px;padding:4px 4px 0;--lip:7px}
+ .shelf-tier{--floor:16px}
+ .shelf-tier h3{left:11px;top:8px;font-size:11px;line-height:16px;letter-spacing:.08em}
+ .shelf-run{height:clamp(95px,14svh,135px);padding:24px 3px 0}
+ .shelf-shoes .shelf-run{height:clamp(119px,17svh,165px);justify-content:flex-start;scroll-snap-type:x mandatory}
+ .shelf-shoes .shelf-item{flex:0 0 37.5%;max-width:180px;padding-inline:2.5%}
+ .shelf-glasses .shelf-run{height:clamp(79px,11svh,106px)}
+ .shelf-glasses .shelf-item{max-width:none;padding-inline:2%}
+ .shelf-item{padding-inline:8%}
+}
+/* Выбор места и способа просмотра */
+.closet-tools,.quick-looks,.mode-switch,#lookTools,.mix-tools,.atelier-nav,#spreadTools,.paper-colors,.atelier-brand{display:flex;align-items:center}
+.closet-tools{justify-content:space-between;margin:15px 0 2px}
+.mode-switch{background:#ebeae5;padding:4px;border-radius:30px;gap:1px}
+.mode-switch button,.open-try,#lookTools button,.mix-tools button{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:28px;
+ min-height:40px;font-size:14px;padding:0 18px;white-space:nowrap}
+.mode-switch button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:0 2px 4px #192e4321}
+.mode-switch button[aria-pressed=false]:hover,.open-try:hover,#lookTools .light:hover,.studio-circle:hover{background:#192e430c}
+.closet-tools svg,#atelier svg,#lookTools svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.quick-looks{gap:6px}
+.open-try{border:1px solid #d0d3d2;min-height:43px}
+#lookTools{margin:-3px 0 18px;gap:9px}
+#lookTools button,.mix-tools button{min-height:44px}
+.mix-tools{gap:7px}
+#installHelp{width:min(100%,540px);margin:17px auto 0;font-size:14px}
+#installHelp summary{display:flex;justify-content:center;gap:10px;align-items:center;min-height:46px;color:#354f64;cursor:pointer}
+#installHelp summary::-webkit-details-marker{display:none}
+#installHelp summary::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 3px 0}
+#installHelp[open] summary::after{transform:rotate(225deg);margin-top:5px}
+#installHelp img,.atelier-brand img{border-radius:22%}
+#installHelp p{margin:11px 0;color:var(--muted)}
+@media(display-mode:standalone){#installHelp{display:none}}
+@media(max-width:740px){
+ .closet-tools{margin:10px 0 0}
+ .closet-tools button{font-size:13px;padding:0 10px;gap:5px;min-height:38px}
+ .quick-looks{gap:1px}
+ .open-try{border:none;min-height:44px!important}
+ #rackGroups button{padding:11px 0}
+ #lookTools{margin:0 0 12px}#lookTools button{flex:1}
+}
+@media(max-width:490px){
+ .closet-tools button{padding:0 9px}
+ .quick-looks{margin-right:-5px}
+ .quick-looks button{padding:0 7px}
+ .closet-tools svg{width:17px;height:17px}
+ .quick-looks button+button{border-radius:0;border-left:1px solid var(--line);min-height:20px!important;position:relative}
+ .quick-looks button+button:before{content:"";position:absolute;inset:-12px 0}
+}
+@media(max-width:438px){.quick-looks svg{display:none}}
+@media(max-width:365px){
+ .closet-tools button{padding:0 7px;font-size:12px}
+ .closet-tools .mode-switch svg{display:none}
+ .mix-tools button,#mixSave,#mixNew{padding:6px 10px;font-size:13px}
+}
+/* Полноэкранная примерочная */
+body:has(#atelier[open]){overflow:hidden!important}
+dialog#atelier{position:fixed;inset:0;width:100%;height:100%;height:100dvh;margin:0;border-radius:0;max-width:none;max-height:none;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-shadow:none;background:var(--paper)}
+#atelier[open]{display:flex;flex-direction:column}
+#atelier::backdrop{background:var(--paper)}
+.atelier-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 3.3%;border-bottom:1px solid #d9dbd6}
+.atelier-brand{font:25px Georgia,serif;letter-spacing:-.03em;gap:10px}
+#closeAtelier{justify-self:end}
+.studio-circle{width:45px;height:45px;border:1px solid #cfd3d4;border-radius:50%;display:grid;place-items:center}
+#atelier .studio-circle svg{width:21px;height:21px}
+#atelierMain{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,31%,530px);grid-template-rows:100%}
+#atelierPage{position:relative;isolation:isolate;overflow:hidden;container-type:size;display:grid;place-items:center;touch-action:pan-y pinch-zoom;background:radial-gradient(ellipse at 50% 39%,white 0%,#f2f1ed 67%,#e1dfd7);user-select:none;-webkit-user-select:none}
+#fitStage{position:absolute;inset:0;margin:auto;width:min(98cqw,78cqh);height:min(125.64cqw,100cqh)}
+.fit-unit{position:absolute;display:flex;align-items:center;justify-content:center;cursor:zoom-in;outline-offset:0;-webkit-tap-highlight-color:transparent}
+.fit-unit img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(1px 1px 1px #0d151a22) drop-shadow(4px 9px 7px #19273626)}
+.fit-unit[data-role=top] img{object-position:center bottom}
+.fit-unit[data-role=bottom] img{object-position:center top}
+.fit-unit[data-role=extra] img{filter:drop-shadow(3px 5px 4px #20272c27)}
+#fitStage.focused .fit-unit:not(.enlarged){display:none}
+#fitStage.focused .enlarged{inset:7% 6% 10%!important;width:auto!important;height:auto!important;cursor:zoom-out}
+#fitStage.focused .enlarged img{object-position:center;max-height:100%}
+#fitStage.focused:after{content:attr(data-label);position:absolute;bottom:1%;width:100%;text-align:center;font-size:14px;line-height:1.25;padding:5px;color:#30465b;pointer-events:none}
+#spread{display:block;position:absolute;inset:0;margin:auto;width:min(93cqw,74cqh);height:auto;box-shadow:0 20px 39px -9px #26323939,0 0 1px #13262740}
+#spreadNotice{position:absolute;left:10%;right:10%;bottom:12%;text-align:center;background:var(--paper);padding:10px;border-radius:7px;box-shadow:0 0 10px #1e222913}
+.atelier-meta{display:flex;flex-direction:column;justify-content:safe center;gap:clamp(15px,3vh,27px);padding:clamp(22px,3vw,50px);overflow:auto}
+#atelierScene{font-size:11px;line-height:1.4;letter-spacing:.095em;font-weight:600;text-transform:uppercase;color:#805c24}
+#atelierTitle{font-size:clamp(30px,3.2vw,52px);line-height:1.07;margin:9px 0 0;text-wrap:balance}
+#atelierWhy{font-size:15px;color:var(--muted)}
+#fitList{display:grid}
+#fitList button{display:grid;grid-template-columns:39px 1fr;gap:13px;align-items:center;text-align:left;border-top:1px solid var(--line);padding:7px 0;font-size:14px}
+#fitList button[aria-pressed=true]{background:#edece7}
+#fitList img{display:block;width:39px;height:48px;object-fit:contain}
+#fitList small{display:block;color:var(--muted);font-size:12px}
+.atelier-nav{gap:12px;flex:none}
+#atelierCount{font-size:14px;min-width:45px;text-align:center;font-variant-numeric:tabular-nums}
+#atelierLike{margin-left:auto}
+#atelierLike[aria-pressed=true] svg{fill:#963947;stroke:#963947}
+#spreadTools{gap:10px;flex-wrap:wrap}
+.paper-colors button{width:41px;height:44px;display:grid;place-items:center}
+.paper-colors button:before{content:"";display:block;width:25px;height:25px;background:#f3ebda;border:1px solid #192e4319;border-radius:50%}
+#inkSpread:before{background:#1c2d42}
+.paper-colors button[aria-pressed=true]:before{outline:1.5px solid var(--ink);outline-offset:3px}
+#downloadSpread{min-height:44px;justify-content:center;padding:8px 16px}
+#downloadSpread[aria-disabled=true]{opacity:.52;pointer-events:none}
+@media(max-width:800px) and (orientation:portrait){
+ .atelier-top{padding:8px 14px;grid-template-columns:1fr auto 1fr}
+ .atelier-brand{font-size:0;gap:0}
+ #atelierMain{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
+ .atelier-meta{gap:12px;padding:15px max(16px,5%);text-align:center;overflow:visible}
+ #atelierTitle{font-size:clamp(22px,6.5vw,32px);margin:4px 0 0}
+ #atelierScene{font-size:10px}
+ #fitList,#atelierWhy,.with-cover #atelierCaption{display:none}
+ .atelier-nav,#spreadTools{justify-content:center;gap:12px}
+ #atelierLike{margin:0 0 0 16px}
+ #atelierCount{min-width:67px}
+ #spread{width:min(95cqw,76cqh)}
+}
+@media(orientation:landscape) and (max-height:590px){
+ .atelier-top{padding:5px 2.5%}
+ .atelier-brand{font-size:0}
+ #atelierMain{grid-template-columns:minmax(0,1fr) min(44%,360px)}
+ .atelier-meta{padding:10px;gap:13px}
+ #atelierWhy,#fitList{display:none}
+ #atelierTitle{font-size:23px}
+ .atelier-nav,#spreadTools{justify-content:center;gap:6px}
+ #atelierLike{margin:0 0 0 5px}
+ #downloadSpread{padding:7px 10px}
+}
+@media(max-width:360px){
+ .atelier-top{padding:6px 9px}
+ #atelier .mode-switch button{padding:0 12px}
+ .atelier-meta{padding:10px 9px;gap:8px}
+ #spreadTools,.atelier-nav{gap:6px}
+ .closet-tools{margin-top:6px}
+}
 </style>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body class="on-rack">
 <div class="wrap">
@@ -556,6 +760,14 @@ body.on-rack header h1{width:auto;white-space:nowrap}
 <button class="primary" id="toggleOverview">Каталог</button>
 <button class="light" id="full" title="На весь экран" aria-label="На весь экран"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg><span>На весь экран</span></button>
 </div></header><section id="rackView" aria-label="Гардеробная">
+<div class="closet-tools">
+<div class="mode-switch" role="group" aria-label="Показать вещи">
+<button id="showRail" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9.5 6a2.5 2.5 0 1 1 3.5 2.3q-1 .4-1 2.2L2.2 17Q.5 19 3 19H21q2.5 0 .8-2L12 10.5"/></svg>Вешалка</button>
+<button id="showShelves" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 21V3h18v18M3 11h18M3 19h18M6 8h5m4 8h3"/></svg>Полки</button>
+</div>
+<div class="quick-looks"><button id="tryRack" class="open-try"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M8 12h8m-4-4v8"/></svg>Примерка</button>
+<button class="open-try" id="coverRack"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1"/><path d="M4 8h16m-6 0v13m0-6h6"/></svg>Коллаж</button></div>
+</div>
 <nav id="rackNav" aria-label="Разделы гардеробной">
 <div id="rackGroups"></div>
 <button id="rackSections" aria-label="Показать все разделы" title="Все разделы" aria-expanded="false"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 7 6 6 6-6"/></svg></button>
@@ -563,6 +775,7 @@ body.on-rack header h1{width:auto;white-space:nowrap}
 <div id="rackStage" role="region" aria-roledescription="карусель" aria-label="Вещи на вешалке. Можно листать влево и вправо" tabindex="0">
 <div id="rail"></div><div id="plank"></div><div id="rackRow"></div>
 </div>
+<div id="shelfSpace" hidden></div>
 <div id="rackInfo">
 <button id="rackPrev" aria-label="Предыдущая вещь"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="m15 5-7 7 7 7"/></svg></button>
 <div aria-live="polite" aria-atomic="true"><span id="rackCount"></span><h2 id="rackTitle"></h2><p id="rackBy"></p></div>
@@ -578,7 +791,13 @@ body.on-rack header h1{width:auto;white-space:nowrap}
 <div class="rack-heading"><h2>Сочетания</h2><button id="rackMore"></button></div>
 <div id="rackMatches"></div>
 </div>
-<p class="rack-note">Вещи на вешалке и полке воссозданы по фотографиям. Оригиналы можно посмотреть в карточках.</p>
+<p class="rack-note">Вещи на вешалке и полках воссозданы по фотографиям. Оригиналы можно посмотреть в карточках.</p>
+<details id="installHelp">
+<summary><img src="./icon-180.png" alt="" width="30" height="30">Добавить на экран телефона</summary>
+<p><b>На Айфоне</b> открой эту страницу в Сафари, нажми «Поделиться» и выбери «На экран „Домой“». Подтверди кнопкой «Добавить».</p>
+<p><b>На Андроиде</b> открой меню браузера и выбери «Добавить на главный экран» или «Установить приложение».</p>
+<button class="light" id="installNow" hidden>Добавить значок</button>
+</details>
 </section>
 <section id="studio" aria-labelledby="studioHeading">
 <div class="studio-top">
@@ -602,6 +821,10 @@ body.on-rack header h1{width:auto;white-space:nowrap}
 <span id="lookCounter"></span>
 <button id="nextLook" class="primary" aria-label="Другой вариант"><span class="wide-label">Другой вариант</span><span class="narrow-label">Дальше</span> <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5L16 12L9 19"/></svg></button>
 </div></div>
+<div id="lookTools">
+<button class="primary" id="tryLook"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M8 12h8m-4-4v8"/></svg>Примерить</button>
+<button class="light" id="coverLook"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1"/><path d="M4 8h16m-6 0v13m0-6h6"/></svg>Коллаж</button>
+</div>
 <div id="pieces"></div>
 <p id="tip"></p>
 <div class="more" id="moreLooks">
@@ -634,6 +857,42 @@ body.on-rack header h1{width:auto;white-space:nowrap}
 </main></div>
 <footer><span>Гардеробная · 91 вещь и 100 комплектов</span><button id="up">К началу</button></footer>
 </div>
+<dialog id="atelier" aria-labelledby="atelierTitle">
+ <div class="atelier-top">
+  <div class="atelier-brand"><img src="./icon-180.png" alt="" width="34" height="34">Гардеробная</div>
+  <div class="mode-switch" role="group" aria-label="Вид образа">
+   <button id="tabFit" aria-pressed="true">Примерка</button>
+   <button id="tabCollage" aria-pressed="false">Коллаж</button>
+  </div>
+  <button class="studio-circle" id="closeAtelier" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+ </div>
+ <div id="atelierMain">
+  <div id="atelierPage">
+   <div id="fitStage" aria-label="Вещи в образе"></div>
+   <canvas hidden id="spread" width="1200" height="1500"></canvas>
+   <p hidden id="spreadNotice" role="status"></p>
+  </div>
+  <div class="atelier-meta">
+   <div id="atelierCaption" aria-live="polite" aria-atomic="true"><p id="atelierScene"></p><h2 id="atelierTitle"></h2></div>
+   <p id="atelierWhy"></p>
+   <div id="fitList"></div>
+   <div hidden id="spreadTools">
+    <div class="paper-colors" role="group" aria-label="Фон коллажа">
+     <button id="paperSpread" aria-pressed="true" aria-label="Светлый фон" title="Светлый фон"></button>
+     <button id="inkSpread" aria-pressed="false" aria-label="Тёмный фон" title="Тёмный фон"></button>
+    </div>
+    <a class="primary" id="downloadSpread" download="Образ.png" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Сохранить</a>
+    <button class="studio-circle" id="shareSpread" hidden aria-label="Поделиться картинкой"><svg viewBox="0 0 24 24"><path d="M12 15V2M7 7l5-5 5 5M6 10H3v12h18V10h-3"/></svg></button>
+   </div>
+   <div class="atelier-nav">
+    <button class="studio-circle" id="atelierPrev" aria-label="Предыдущий образ"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+    <span id="atelierCount"></span>
+    <button class="studio-circle" id="atelierNext" aria-label="Следующий образ"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+    <button class="studio-circle" id="atelierLike" aria-label="В избранное" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21C9 18.6 2 14 2 8.4C2 3.1 8 1 12 6C16 1 22 3.1 22 8.4C22 14 15 18.6 12 21Z"/></svg></button>
+   </div>
+  </div>
+ </div>
+</dialog>
 <dialog id="panel" aria-labelledby="itemname">
 <div class="bar"><span id="itemno"></span><span class="spacer"></span><button id="prev" aria-label="Предыдущая вещь"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button><button id="next" aria-label="Следующая вещь"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button><button id="close" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
 <div id="detail"></div>
@@ -872,7 +1131,13 @@ function paintMix(){
   b.type='button'
   b.textContent=saved?'Начать новый образ':'Сохранить в избранное'
   b.onclick=saved?()=>editMix([]):saveMix
-  box.append(b)
+  const fitting=document.createElement('button')
+  fitting.id='mixTry';fitting.type='button';fitting.className='light'
+  fitting.textContent='Примерить'
+  fitting.onclick=()=>atelier.draft()
+  const tools=document.createElement('div')
+  tools.className='mix-tools';tools.append(fitting,b)
+  box.append(tools)
  }
 }
 
@@ -1020,15 +1285,42 @@ const rackAll=[...rackOrder.map(n=>byNo.get(n)).filter(Boolean),...otherOrder.fl
 for(const x of data)if(!rackAll.includes(x))rackAll.push(x)
 const rackIn=g=>g===categories[0]?rackAll:rackAll.filter(x=>x.cat===g)
 let rackGroup=categories[0],rackList=rackAll,rackIndex=0,drag=null
+let rackShelves=null
 const rackCurrent=()=>rackList[rackIndex]
 const wrapIndex=(i,l=rackList.length)=>(i%l+l)%l
 function rackSize(){
  const w=rackStage.clientWidth,h=rackStage.clientHeight
  return {w,h,unit:Math.min(h*.745,w*.61),wide:w>700}
 }
-const hangerHook='<svg class="rack-hook" viewBox="0 0 32 43" fill="none" aria-hidden="true"><path d="M6 10C6-2 27-2 26 10C26 18 16 19 16 25V43" stroke="#4c4c46" stroke-width="3.2" stroke-linecap="round"/><path d="M5.6 10C5.6-2 26.5-2 25.6 10C25.6 18 15.6 19 15.6 25V43" stroke="#e1e1dd" stroke-width="1.15" stroke-linecap="round"/></svg>'
-const hangerWood='<svg class="rack-wood" preserveAspectRatio="none" viewBox="0 0 200 53" aria-hidden="true"><path d="M1 47Q1 39 11 36L72 11Q82 8 88 2H112Q118 8 128 11L189 36Q199 39 199 47L190 50Q112 19 100 21Q88 19 10 50Z" fill="#362319"/><path d="M2 42Q3 38 12 34L78 8Q86 6 88 1H112Q114 6 122 8L188 34Q197 38 198 42L193 45Q122 15 100 15Q78 15 7 45Z" fill="#85583a"/><path d="M7 38L83 7L89 2H111L117 7L193 38" fill="none" stroke="#b88f6e" stroke-width="1.5"/></svg>'
-const hangerPins='<svg class="rack-pin" viewBox="0 0 200 38" aria-hidden="true"><rect x="0" y="8" width="200" height="10" rx="3" fill="#472b1c"/><rect y="7" width="200" height="8" rx="3" fill="#936346"/><path stroke="#c1a18a" d="M2 8H198"/><path fill="#4b4b45" d="M12 7h13v30H12zM175 7h13v30h-13z"/><path fill="#d5d5d0" d="M13 6h10v22H13zM176 6h10v22h-10z"/><path stroke="#888" stroke-width="3" d="M13 12h10M176 12h10"/></svg>'
+// Общие материалы для всех плечиков. Блик на крючке ориентирован по свету от штанги.
+rackStage.insertAdjacentHTML('beforeend',`<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs>
+ <linearGradient id="rackSteel" x1="0" y1="0" x2="1" y2=".16">
+  <stop stop-color="#555953"/><stop offset=".18" stop-color="#e2e3de"/><stop offset=".34" stop-color="#8b8c84"/><stop offset=".54" stop-color="#fbfaf7"/><stop offset=".77" stop-color="#797a73"/><stop offset="1" stop-color="#cbc9c3"/>
+ </linearGradient>
+ <linearGradient id="rackWalnut" x1="0" y1="0" x2="0" y2="1">
+  <stop stop-color="#d7a372"/><stop offset=".16" stop-color="#b47b4e"/><stop offset=".42" stop-color="#96603b"/><stop offset=".76" stop-color="#764225"/><stop offset="1" stop-color="#4c2919"/>
+ </linearGradient>
+</defs></svg>`)
+const hangerHook=`<svg class="rack-hook" viewBox="0 0 32 43" fill="none" aria-hidden="true" stroke-linecap="round">
+ <path d="M6 11C6-2 26-2 26 10.5C26 18 16 18.5 16 26V40" stroke="#454844" stroke-width="3.7"/>
+ <path d="M6 11C6-2 26-2 26 10.5C26 18 16 18.5 16 26V40" stroke="url(#rackSteel)" stroke-width="2.7"/>
+ <path d="M5.6 10.3C6 2 16.5-2.3 23.4 4M25.7 10.5C25.6 16 19 18.2 17.3 21.3M15.5 26V37.5" stroke="#fff" stroke-opacity=".8" stroke-width=".85"/>
+ <rect x="12.6" y="37" width="6.8" height="5.5" rx="1.4" fill="url(#rackSteel)" stroke="#58554d" stroke-width=".75"/>
+</svg>`
+const hangerWood=`<svg class="rack-wood" preserveAspectRatio="none" viewBox="0 0 200 53" aria-hidden="true">
+ <path d="M1 45Q1 39 11 36L72 11Q82 8 88 2H112Q118 8 128 11L189 36Q199 39 199 45L196 51Q190 54 177 48Q115 21 100 22Q85 21 23 48Q10 54 4 51Z" fill="#492713"/>
+ <path d="M2 43Q3 37 12 34L78 8Q85 6 88 1H112Q115 6 122 8L188 34Q197 37 198 43L193 47Q124 17 100 17Q76 17 7 47Z" fill="url(#rackWalnut)"/>
+ <path d="M7 38Q47 21 80 8L89 2H111L120 8Q153 21 193 38" fill="none" stroke="#f1c194" stroke-width="1.4"/>
+ <path d="M21 37Q80 9 98 11T177 34M50 21Q88 5 101 7T152 23M75 12Q100 4 122 12" stroke="#6c391d" stroke-opacity=".42" fill="none" stroke-width=".8"/>
+ <path d="M91 2H109L106 4H94Z" fill="#8a522e"/>
+</svg>`
+const hangerPins=`<svg class="rack-pin" viewBox="0 0 200 38" aria-hidden="true">
+ <rect x="0" y="8" width="200" height="10" rx="3" fill="#472b1c"/><rect y="7" width="200" height="8" rx="3" fill="url(#rackWalnut)"/>
+ <path stroke="#e6b37d" d="M2 8H198"/>
+ <path fill="#41413d" d="M12 7h13v30H12zM175 7h13v30h-13z"/>
+ <rect x="13" y="5" width="11" height="24" rx="2" fill="url(#rackSteel)"/><rect x="176" y="5" width="11" height="24" rx="2" fill="url(#rackSteel)"/>
+ <path stroke="#767771" stroke-width="2" d="M12 14h13M175 14h13"/>
+</svg>`
 function rackMake(x){
  const b=document.createElement('button')
  b.type='button';b.className='rack-item';b.dataset.n=x.n;b.tabIndex=-1
@@ -1070,6 +1362,53 @@ function rackGeometry(){
  const start=displayShelf?Math.min(w*.515,unit*1.10):Math.min(w*.41,Math.max(unit*.415,centerW*.55)+spacing*.68)
  return {h,w,unit,wide,spacing,start,displayShelf}
 }
+// Плечики качаются от ускорения точки подвеса. Измеряем её реальный путь,
+// включая доводку, поэтому новый жест может прервать предыдущий без скачка.
+const rackSwing=new WeakMap()
+let swingFrame=0,swingEnd=0
+function moveHangers(now){
+ swingFrame=0
+ if(!onRack()||rackStage.hidden||document.hidden||drag?.frame)return
+ const rest=reduce.matches||rackStage.classList.contains('setup')||now>=swingEnd
+ const pendulums=[]
+ for(const b of rackRow.children){
+  if(b.dataset.kind==='shelf')continue
+  const rect=b.getBoundingClientRect(),x=rect.left+rect.width/2
+  let s=rackSwing.get(b)
+  if(!s){
+   const shape=byNo.get(+b.dataset.n).shape
+   const long=shape==='coat'||shape==='trench'||b.dataset.kind==='clip'
+   s={move:b.querySelector('.rack-move'),x,time:now,angle:0,speed:0,omega:0,
+      freq:(long?10.8:13.4)+(+b.dataset.n%6)*.26,hem:0}
+   rackSwing.set(b,s)
+  }
+  const elapsed=(now-s.time)/1000
+  if(rest||elapsed>.15||Math.abs(x-s.x)>rect.height*.84){
+   s.angle=s.speed=s.omega=s.hem=0
+  }else if(elapsed>.001){
+   const v=Math.max(-4,Math.min(4,(x-s.x)/Math.max(1,rect.height)/elapsed))
+   const response=.34/(1+.36*Math.abs(Number(b.dataset.place)))
+   // Затухающие колебания. Точное решение между отсчётами не зависит от частоты кадров.
+   const k=5.5,w=s.freq,p=s.omega+(v-s.speed)*response,a=s.angle
+   const c=Math.cos(w*elapsed),sn=Math.sin(w*elapsed),decay=Math.exp(-k*elapsed)
+   s.angle=Math.max(-.085,Math.min(.085,decay*(a*c+(p+k*a)*sn/w)))
+   s.omega=decay*(p*c-(k*p+(w*w+k*k)*a)*sn/w)
+   s.hem+=(s.angle-s.hem)*(1-Math.exp(-elapsed*18))
+   s.speed=v
+  }
+  s.x=x;s.time=now
+  pendulums.push(s)
+ }
+ for(const s of pendulums)s.move.style.transform=Math.abs(s.angle)<.0003?'':'rotate('+s.angle.toFixed(5)+'rad)'
+ clothRefresh?.drawNow()
+ if(!rest&&pendulums.length)swingFrame=requestAnimationFrame(moveHangers)
+}
+function refreshHangers(){
+ if(swingFrame)cancelAnimationFrame(swingFrame)
+ const now=performance.now()
+ swingEnd=now+(drag?.moved?850:rackStage.classList.contains('settling')?1100:1280)
+ moveHangers(now)
+}
 function layoutRack(displace=0,geometry=rackGeometry()){
  const {h,w,unit,wide,spacing,start,displayShelf}=geometry
  if(!w)return
@@ -1100,11 +1439,11 @@ function layoutRack(displace=0,geometry=rackGeometry()){
   touch.style.width=Math.max(32,a<.55?width:(displayShelf?start*.75:spacing))+'px'
   touch.style.pointerEvents=Number(b.style.opacity)<.15?'none':'auto'
  }
- if(drag?.moved)clothRefresh?.drawNow()
- else clothRefresh?.(rackStage.classList.contains('settling')?270:810)
+ refreshHangers()
 }
 function rackStep(delta,immediate=false,swiped=false){
  if(!rackList.length)return
+ if(rackShelves?.visible())return rackShelves.select(wrapIndex(rackIndex+delta))
  rackStage.classList.toggle('settling',swiped&&!immediate)
  const prev=rackCurrent()
  rackIndex=wrapIndex(rackIndex+delta)
@@ -1116,13 +1455,6 @@ function rackStep(delta,immediate=false,swiped=false){
   void rackStage.offsetWidth
   rackStage.classList.remove('setup')
   for(const b of rackRow.children)b.style.removeProperty('transition')
- }
- if(!swiped&&!reduce.matches&&delta&&!shelf(rackCurrent())){
-  const center=rackRow.querySelector('[aria-current="true"] .rack-move')
-  if(center?.animate){
-   center.getAnimations().forEach(a=>a.cancel())
-   center.animate([0,-3.6,1.5,-.48,0].map(deg=>({transform:'rotate('+deg*Math.sign(delta)+'deg)'})),{duration:720,easing:'ease-out'})
-  }
  }
  updateRackInfo()
 }
@@ -1140,6 +1472,7 @@ function updateRackInfo(moving=false){
 }
 function rackGroupSelect(g,number,remember=false){
  if(drag)finishDrag(drag,true)
+ if(rackShelves?.visible())rackShelves.leave()
  rackGroup=categories.includes(g)?g:categories[0]
  rackList=rackIn(rackGroup)
  if(!rackList.length){rackGroup=categories[0];rackList=rackAll}
@@ -1163,7 +1496,8 @@ function rackOpen(number,group){
  document.body.classList.remove('overview','fitting')
  document.body.classList.add('on-rack')
  const x=byNo.get(number)
- rackGroupSelect(group||(x?x.cat:rackGroup),x?.n||rackCurrent().n,true)
+ if(rackShelves&&(group==='Полки'||(!group&&rackShelves.visible()&&(!x||shelf(x)))))rackShelves.open(number)
+ else rackGroupSelect(group||(x?x.cat:rackGroup),x?.n||rackCurrent().n,true)
  window.scrollTo(0,0)
 }
 function rackDetail(){show(rackIndex,rackList)}
@@ -1273,7 +1607,6 @@ window.addEventListener('pointermove',e=>{
   const stage=rackStage.getBoundingClientRect()
   const item=rackRow.querySelector('[aria-current="true"]').getBoundingClientRect()
   g.origin=(stage.left+stage.right-item.left-item.right)/2
-  for(const el of rackRow.querySelectorAll('.rack-move'))el.getAnimations?.().forEach(a=>a.cancel())
   rackStage.classList.remove('settling')
   rackStage.classList.add('dragging')
   try{rackStage.setPointerCapture(e.pointerId)}catch{}
@@ -1293,12 +1626,18 @@ function finishDrag(e,cancel=false){
   const distance=g.x-e.clientX,amount=Math.abs(distance)
   const flick=amount>=15&&Math.sign(distance)*velocity>.28
   // Короткий взмах выбирает соседа. Длинное движение сохраняет пройденные шаги.
-  const extra=reduce.matches?0:Math.min(.32,Math.max(-.32,velocity*48/g.geometry.start))
+  const stride=Math.max(1,g.geometry.start)
+  const fling=!g.geometry.displayShelf&&amount>=stride&&Math.sign(velocity)===Math.sign(distance)
+  const limit=fling?.86:.32
+  const extra=reduce.matches?0:Math.max(-limit,Math.min(limit,velocity*(fling?108:48)/stride))
   target=Math.round(g.shift+extra)
   if((flick||amount>=Math.min(46,g.geometry.start*.29))&&Math.sign(target)!==Math.sign(distance))
    target=Math.sign(distance)
   if(g.frame||Math.abs(target-g.steps)>1)followFinger(g)
  }
+ const remaining=Math.abs(target-g.shift)
+ const settle=cancel||g.geometry.displayShelf?.21:Math.min(.37,.16+.19*remaining)
+ rackStage.style.setProperty('--glide',settle.toFixed(3)+'s')
  drag=null
  ignoreClick=performance.now()+320
  rackStage.classList.remove('dragging')
@@ -1324,7 +1663,7 @@ document.addEventListener('keydown',e=>{
  if(e.target===rackStage&&e.key==='Enter')rackDetail()
 })
 const rackObserver=new ResizeObserver(()=>{
- if(!onRack())return
+ if(!onRack()||rackStage.hidden)return
  fitGroups()
  rackStage.classList.add('setup')
  if(drag?.moved){drag.geometry=rackGeometry();followFinger(drag)}
@@ -1333,6 +1672,7 @@ const rackObserver=new ResizeObserver(()=>{
  rackStage.classList.remove('setup')
 })
 rackObserver.observe(rackStage)
+
 // Лёгкая объёмная оболочка по контуру каждого изделия.
 // Один буфер для вешалки. Статичный кадр не требует цикла перерисовки.
 function clothRenderer(){
@@ -1362,7 +1702,7 @@ function clothRenderer(){
     float turn=pose.x;
     float side=abs(sin(turn));
     float curve=smoothstep(0.,.86,side);
-    float wave=sin(model.y*4.+info.y)*model.y*model.y*pose.w;
+    float wave=(.86+.14*cos(uv.x*5.+info.y))*smoothstep(.12,1.,model.y)*pose.w;
     float x=mix(uv.x-.5,model.x,curve);
     float z=model.z*curve;
     float depth=(-sin(turn)*x+cos(turn)*z)*box.z;
@@ -1374,10 +1714,11 @@ function clothRenderer(){
     gl_Position=vec4(p.x*2./viewport.x-1.,1.-p.y*2./viewport.y,-info.x*.04-depth/1600.,1.);
     map=uv;
     float angle=model.w+turn;
-    float diffuse=.66+.31*max(0.,cos(angle+.43));
-    float rim=.12*pow(max(0.,sin(angle)),4.);
+    float diffuse=.65+.34*max(0.,cos(angle+.36));
+    float rim=.13*pow(abs(sin(angle)),5.);
     float pleat=(.042*sin(28.*x+uv.y*2.3)+.035*sin(39.*x-uv.y*1.3))*uv.y;
-    lighting=mix(1.,diffuse+rim+pleat,curve);
+    float shoulder=.035*exp(-abs(uv.y-.17)*17.);
+    lighting=mix(1.,diffuse+rim+pleat+shoulder-.045*uv.y,curve);
     lining=smoothstep(.60,.97,side)*(1.-smoothstep(2.,2.85,abs(model.w)))*smoothstep(.07,.21,uv.y)*(1.-smoothstep(.875,.938,uv.y));
   }
  `)
@@ -1499,17 +1840,19 @@ function clothRenderer(){
    const tilt=Math.atan2(swing.m12,swing.m11)
    const top=spin.offsetTop
    const turn=Math.atan2(-matrix.m13,matrix.m11)*1.165
-   if(Math.abs(turn)<.001&&Math.abs(tilt)<.001){node.classList.remove('volumetric');continue}
+   const hem=rackSwing.get(node)?.hem||0
+   if(Math.abs(turn)<.001&&Math.abs(tilt)<.001&&Math.abs(hem)<.001){node.classList.remove('volumetric');continue}
    const height=img.offsetHeight*scale
-   queue.push({node,opacity,turn,tilt,x:r.x-origin.x+r.width/2-tilt*top,y:r.y-origin.y+top,width:r.width*scale,height,z:Number(node.style.zIndex)})
+   const lag=(tilt-hem)*height*.46
+   queue.push({node,opacity,turn,tilt,lag,x:r.x-origin.x+r.width/2-Math.sin(tilt)*top,y:r.y-origin.y+Math.cos(tilt)*top,width:r.width*scale,height,z:Number(node.style.zIndex)})
   }
-  for(const {node,opacity,turn,tilt,x,y,width,height,z} of queue.sort((a,b)=>a.z-b.z)){
+  for(const {node,opacity,turn,tilt,lag,x,y,width,height,z} of queue.sort((a,b)=>a.z-b.z)){
    const {buffer,texture}=resources.get(node)
    gl.bindTexture(gl.TEXTURE_2D,texture);gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
    gl.vertexAttribPointer(attrs[0],4,gl.FLOAT,false,24,0)
    gl.vertexAttribPointer(attrs[1],2,gl.FLOAT,false,24,16)
    gl.uniform4f(box,x,y,width,height);gl.uniform3f(info,z-10,Number(node.dataset.n),0)
-   gl.uniform4f(pose,turn,tilt,opacity,tilt*width*.85)
+   gl.uniform4f(pose,turn,tilt,opacity,lag)
    gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)
    node.classList.add('volumetric')
   }
@@ -1538,6 +1881,509 @@ function clothRenderer(){
 }
 let clothRefresh
 try{clothRefresh=clothRenderer()}catch(e){console.warn(e.message)}
+
+// У шкафа своя последовательность вещей. Карточка, фото, стрелки и подбор
+// по-прежнему работают с текущей вещью через rackList и rackIndex.
+rackShelves=(()=>{
+ const space=$('shelfSpace'),rail=$('showRail'),shelves=$('showShelves')
+ const footwear=data.filter(x=>x.cat==='Обувь')
+ const boots=footwear.filter(x=>x.shape==='boots')
+ const shoes=[]
+ for(const x of footwear.filter(x=>x.shape!=='boots')){
+  shoes.push(x)
+  if(boots.length)shoes.push(boots.shift())
+ }
+ shoes.push(...boots)
+ const accessories=shape=>data.filter(x=>x.cat==='Аксессуары'&&x.shape===shape)
+ const groups=[
+  ['shoes','Обувь',shoes],
+  ['glasses','Очки',accessories('glasses')],
+  ['bag','Сумки',accessories('bag')],
+  ['belt','Ремни',accessories('belt')],
+  ['cap','Кепки',accessories('cap')]
+ ]
+ const items=groups.flatMap(group=>group[2]),buttons=[]
+ let lastRail=null,lastShelf=0
+ const visible=()=>!space.hidden
+ function build(){
+  for(const [type,title,list] of groups){
+   if(!list.length)continue
+   const section=document.createElement('section'),label=document.createElement('h3')
+   section.className='shelf-tier shelf-'+type
+   label.id='shelf-'+type+'-title'
+   label.textContent=title
+   section.setAttribute('aria-labelledby',label.id)
+   const row=document.createElement('div')
+   row.className='shelf-run'
+   if(list.length>1){
+    const count=document.createElement('span')
+    count.textContent=String(list.length)
+    label.append(count)
+   }
+   for(const x of list){
+    const b=document.createElement('button'),img=new Image()
+    const index=buttons.length
+    b.type='button';b.className='shelf-item';b.dataset.n=x.n
+    b.title=x.name+' · '+x.brand+' · '+x.color
+    b.setAttribute('aria-label',b.title+' · № '+num(x))
+    img.alt='';img.draggable=false;img.src=rackPic(x.n)
+    b.append(img)
+    b.onclick=()=>select(index)
+    buttons.push(b);row.append(b)
+   }
+   section.append(label,row);space.append(section)
+  }
+ }
+ function setView(show){
+  space.hidden=!show
+  rackStage.hidden=$('rackNav').hidden=show
+  active(rail,!show);active(shelves,show)
+ }
+ function select(index){
+  rackIndex=lastShelf=index
+  buttons.forEach((button,i)=>active(button,i===index))
+  const b=buttons[index],row=b.parentNode
+  // Прокручиваем только полку. Страница остаётся на той же высоте.
+  if(row.scrollWidth>row.clientWidth){
+   const item=b.getBoundingClientRect(),box=row.getBoundingClientRect()
+   if(item.left<box.left-1||item.right>box.right+1)
+    row.scrollBy({left:item.left-box.left-(box.width-item.width)/2,behavior:reduce.matches?'auto':'smooth'})
+  }
+  if(document.activeElement?.classList.contains('shelf-item')&&document.activeElement!==b)
+   b.focus({preventScroll:true})
+  updateRackInfo()
+ }
+ function open(number){
+  if(drag)finishDrag(drag,true)
+  if(!buttons.length)build()
+  if(!visible())lastRail={group:rackGroup,list:rackList,index:rackIndex}
+  setView(true)
+  rackGroup='Полки';rackList=items
+  const index=items.findIndex(x=>x.n===number)
+  select(index<0?lastShelf:index)
+ }
+ function leave(){
+  if(!visible())return
+  setView(false)
+  rackGroup=lastRail.group;rackList=lastRail.list;rackIndex=lastRail.index
+ }
+ rail.onclick=()=>{
+  if(!visible())return
+  leave();rackStep(0,true);fitGroups()
+ }
+ shelves.disabled=!items.length
+ shelves.onclick=()=>open()
+ setView(false)
+ return {visible,open,leave,select}
+})()
+
+// Обложка образа. Всё, в том числе вырезанные вещи, берётся из текущего каталога.
+const editorialFrames = new WeakMap()
+async function drawEditorialLook(canvas,look,number,mode='paper'){
+ const revision=Symbol()
+ editorialFrames.set(canvas,revision)
+ const pieces=await Promise.all(look.ids.map(async id=>{
+  const item=byNo.get(+id)
+  if(!item)throw Error('Не удалось найти вещь в каталоге')
+  const image=new Image()
+  await new Promise((resolve,reject)=>{
+   image.onload=resolve
+   image.onerror=()=>reject(Error('Не загрузилось изображение вещи № '+id))
+   image.src=rackPic(+id)
+  })
+  const role=['pants','jeans','joggers','shorts'].includes(item.shape)?'lower':
+    ['sneakers','boots','slides'].includes(item.shape)?'foot':
+    ['glasses','belt','bag','cap'].includes(item.shape)?'extra':'layer'
+  return {item,image,role,ratio:image.naturalWidth/image.naturalHeight}
+ }))
+ // Смена образа или бумаги может произойти быстрее загрузки фотографий.
+ if(editorialFrames.get(canvas)!==revision)return null
+ const ink=mode==='ink'
+ const dark=ink?'#fff5de':'#1e2c36',muted=ink?'#c3ccd3':'#576060'
+ const gold=ink?'#e6bd78':'#ac6c25',line=ink?'#87909b':'#ada899'
+ canvas.width=1200
+ canvas.height=1500
+ const c=canvas.getContext('2d',{alpha:false})
+ c.imageSmoothingEnabled=true
+ c.imageSmoothingQuality='high'
+ const serif='Georgia,"Times New Roman",serif'
+ const sans='-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif'
+ const background=c.createLinearGradient(0,0,1000,1500)
+ background.addColorStop(0,ink?'#202f42':'#fffdf5')
+ background.addColorStop(.57,ink?'#19293c':'#f2eee3')
+ background.addColorStop(1,ink?'#101b2a':'#e8e1d3')
+ c.fillStyle=background
+ c.fillRect(0,0,1200,1500)
+ const light=c.createRadialGradient(604,802,38,604,802,707)
+ light.addColorStop(0,ink?'rgba(158,180,197,.40)':'rgba(255,255,255,.56)')
+ light.addColorStop(1,'rgba(255,255,255,0)')
+ c.fillStyle=light
+ c.fillRect(0,0,1200,1500)
+ function rule(y){
+  c.fillStyle=line
+  c.fillRect(68,y,1064,1.5)
+ }
+ function tracked(text,x,y,tracking){
+  for(const letter of text){
+   c.fillText(letter,x,y)
+   x+=c.measureText(letter).width+tracking
+  }
+ }
+ // Поля заголовка остаются свободными при любой длине названия.
+ c.fillStyle=gold
+ c.fillRect(68,58,54,5)
+ c.fillStyle=dark
+ c.font='600 26px '+sans
+ tracked('ГАРДЕРОБНАЯ',146,70,6)
+ c.textAlign='right'
+ c.font='500 28px '+sans
+ const no=String(Math.max(1,Math.floor(Number(number)||1))).padStart(2,'0')
+ c.fillText(look.custom?'СВОЯ ПОДБОРКА':'ОБРАЗ   № '+no,1132,70)
+ c.textAlign='left'
+ rule(105)
+ c.fillStyle=dark
+ const title=look.name||'Мой образ'
+ let titleSize=91
+ c.font=titleSize+'px '+serif
+ titleSize=Math.min(titleSize,Math.floor(1058*titleSize/Math.max(1,c.measureText(title).width)))
+ c.font=titleSize+'px '+serif
+ c.fillText(title,65,171+.31*titleSize,1064)
+ const scene=look.custom?
+   pieces.length+' '+(pieces.length===1?'вещь':pieces.length<5?'вещи':'вещей'):
+   [locationNames[look.use?.[0]],weatherNames[look.weather]].filter(Boolean).join('    /    ')
+ c.font='500 26px '+sans
+ c.fillStyle=muted
+ tracked(scene.toUpperCase(),70,260,2.8)
+ // Оттенки подобраны из карточек, включая двухцветные вещи.
+ const colors=[...new Set(pieces.map(p=>p.item.color).filter(Boolean))]
+ colors.forEach((name,i)=>{
+  const x=1114-(colors.length-1-i)*49
+  let color=tones[name]||'#a8acaa'
+  if(color.startsWith('linear-gradient')){
+   const gradient=c.createLinearGradient(x-15,240,x+15,260)
+   const stops=color.match(/#[a-fA-F0-9]{3,6}/g)||['#444','#fff']
+   stops.forEach((s,j)=>gradient.addColorStop(j/(stops.length-1),s))
+   color=gradient
+  }
+  c.beginPath()
+  c.arc(x,250,17,0,Math.PI*2)
+  c.fillStyle=color
+  c.fill()
+  c.strokeStyle=ink?'#ffffff70':'#17293940'
+  c.lineWidth=1.5
+  c.stroke()
+ })
+
+ // Каждый прямоугольник задаёт центр и допустимые габариты вещи, а не обрезку.
+ // Полноразмерные брюки идут вторым планом, обувь и мелкие детали — передним.
+ function place(p,x,y,w,h,degrees){
+  const width=Math.min(w*1060,h*1000*p.ratio),height=width/p.ratio
+  const a=degrees*Math.PI/180
+  const edgeX=(width*Math.abs(Math.cos(a))+height*Math.abs(Math.sin(a)))/2
+  const edgeY=(height*Math.abs(Math.cos(a))+width*Math.abs(Math.sin(a)))/2
+  const cx=Math.max(42+edgeX,Math.min(1158-edgeX,70+x*1060))
+  const cy=Math.max(307+edgeY,Math.min(1328-edgeY,315+y*1000))
+  c.save()
+  c.translate(cx,cy)
+  c.rotate(a)
+  // Небольшое пятно рассеянного света отделяет тёмные ткани от тёмной бумаги.
+  if(ink){
+   c.save()
+   c.scale(width*.98,height*.88)
+   const halo=c.createRadialGradient(0,0,0,0,0,1)
+   halo.addColorStop(0,'rgba(185,206,228,.25)')
+   halo.addColorStop(1,'rgba(167,190,219,0)')
+   c.fillStyle=halo
+   c.fillRect(-1,-1,2,2)
+   c.restore()
+  }
+  c.shadowColor=ink?'rgba(5,10,18,.62)':'rgba(34,28,17,.29)'
+  c.shadowOffsetX=8
+  c.shadowOffsetY=15
+  c.shadowBlur=22
+  c.drawImage(p.image,-width/2,-height/2,width,height)
+  c.restore()
+ }
+ const group=r=>pieces.filter(p=>p.role===r)
+ const priority=['coat','trench','jacket','wind','vest','tracksuit','cardigan','zip','sweat','hoodie','jumper','shirt','polo','tee','tank']
+ const layers=group('layer').sort((a,b)=>priority.indexOf(a.item.shape)-priority.indexOf(b.item.shape))
+ const lower=group('lower'),foot=group('foot'),extra=group('extra')
+ const [outer,mid,inner]=layers,[trousers]=lower,[shoe]=foot,[accessory]=extra
+ const simple=lower.length<=1&&extra.length<=1&&foot.length<=1
+ if(simple&&outer&&trousers&&(shoe||mid)&&layers.length<=3&&!(inner&&accessory)){
+  const shorts=trousers.item.shape==='shorts'
+  if(shorts)place(trousers,.775,.538,.46,.54,6)
+  else place(trousers,.79,.468,.456,.888,4.8)
+  if(inner){
+   place(outer,.202,.323,.417,.606,-6)
+   place(mid,.488,.394,.375,.478,4)
+   place(inner,.252,.72,.37,.474,-4)
+   if(shoe)place(shoe,.625,.839,.389,.239,-8)
+  }else if(mid){
+   place(outer,.238,.38,.502,.705,-5.7)
+   place(mid,.51,shoe?.492:.671,.41,shoe?.50:.578,3.7)
+   if(shoe)place(shoe,accessory?.514:.399,.864,.432,.227,-7)
+   if(accessory)place(accessory,.127,.844,.254,.175,7)
+  }else{
+   place(outer,.282,.384,.582,.711,-5.5)
+   if(shorts&&accessory)place(accessory,.815,.148,.318,.166,9)
+   else if(accessory)place(accessory,.124,.831,.259,.19,8)
+   place(shoe,accessory&&!shorts?.498:.36,.856,.49,.247,-6)
+  }
+ }else if(simple&&!trousers&&mid&&!inner&&(shoe||accessory)){
+  place(outer,.26,.382,.533,.725,-6)
+  place(mid,.736,.414,.455,.57,4)
+  if(shoe)place(shoe,.393,.853,.471,.249,-6)
+  if(accessory)place(accessory,.819,.83,.298,.195,7)
+ }else{
+  // Для произвольного комплекта подбираем близкие по форме места.
+  // В первую очередь распределяем самые вытянутые и самые широкие предметы.
+  const slots=[
+   [],
+   [[.50,.49,.87,.87,-4]],
+   [[.26,.415,.488,.743,-6],[.734,.563,.487,.776,5]],
+   [[.272,.408,.526,.706,-5],[.77,.386,.436,.734,4],[.51,.838,.54,.248,-5]],
+   [[.236,.266,.457,.475,-4],[.745,.345,.432,.59,5],[.279,.751,.478,.435,4],[.76,.824,.448,.312,-5]],
+   [[.182,.288,.33,.55,-6],[.505,.302,.32,.52,2],[.837,.326,.309,.525,6],[.265,.762,.423,.388,3],[.743,.79,.435,.339,-6]],
+   [[.168,.255,.301,.467,-5],[.506,.305,.307,.467,3],[.836,.242,.293,.44,5],[.173,.731,.321,.432,4],[.504,.774,.31,.399,-3],[.827,.717,.319,.428,-6]],
+   [[.136,.248,.267,.445,-5],[.39,.305,.235,.448,3],[.65,.241,.234,.433,-5],[.884,.282,.221,.411,5],[.169,.739,.314,.43,5],[.503,.772,.303,.384,-3],[.83,.745,.313,.412,6]]
+  ][pieces.length]
+  const byRatio=[...pieces].sort((a,b)=>a.ratio-b.ratio)
+  slots.sort((a,b)=>a[2]/a[3]-b[2]/b[3])
+  byRatio.forEach((p,i)=>place(p,...slots[i]))
+ }
+ rule(1362)
+ c.textAlign='center'
+ c.fillStyle=dark
+ const brands=[...new Set(pieces.map(p=>p.item.brand).filter(Boolean))]
+ const join=words=>words.join('   ·   ')
+ c.font='italic 38px '+serif
+ let lines=[join(brands)]
+ if(c.measureText(lines[0]).width>1190&&brands.length>1){
+  const cuts=brands.slice(1).map((_,i)=>[join(brands.slice(0,i+1)),join(brands.slice(i+1))])
+  const span=pair=>Math.max(...pair.map(t=>c.measureText(t).width))
+  lines=cuts.sort((a,b)=>span(a)-span(b))[0]
+ }
+ const brandSize=Math.min(lines.length>1?33:38,Math.floor(38*1060/Math.max(1,...lines.map(t=>c.measureText(t).width))))
+ c.font='italic '+brandSize+'px '+serif
+ lines.forEach((text,i)=>c.fillText(text,600,(lines.length===1?1439:1415)+i*43,1064))
+ return canvas
+}
+
+// Примерочная использует те же вещи, фильтры и избранное, что и подбор.
+const atelier=(()=>{
+ const modal=$('atelier'),stage=$('fitStage'),page=$('atelierPage'),list=$('fitList')
+ const canvas=$('spread'),download=$('downloadSpread'),like=$('atelierLike')
+ let choices=[],index=0,origin='',cover=false,mode='paper',expanded=false
+ let entering=false,sequence=0,objectURL='',file=null,down=null,swipeTime=0
+ const current=()=>choices[index]
+ const append=(parent,tag,css)=>{
+  const el=document.createElement(tag)
+  if(css)el.className=css
+  parent.append(el)
+  return el
+ }
+ function flatLay(l){
+  stage.replaceChildren();list.replaceChildren()
+  stage.classList.remove('focused')
+  const items=l.ids.map(n=>byNo.get(n))
+  const links=new Map()
+  const name=x=>[x.name,x.brand,x.color].filter(Boolean).join(' · ')
+  function zoom(x){
+   if(performance.now()-swipeTime<300)return
+   const enlarge=!links.get(x).image.classList.contains('enlarged')
+   stage.classList.toggle('focused',enlarge)
+   stage.dataset.label=name(x)
+   for(const [item,pair] of links){
+    const isIt=item===x&&enlarge
+    pair.image.classList.toggle('enlarged',isIt)
+    active(pair.image,isIt);active(pair.label,isIt)
+    pair.image.setAttribute('aria-label',(isIt?'Уменьшить · ':'Увеличить · ')+name(item))
+   }
+  }
+  for(const x of items){
+   const label=append(list,'button'),img=append(label,'img'),title=append(label,'span')
+   label.type='button';img.src=rackPic(x.n);img.alt=''
+   title.textContent=x.name
+   append(title,'small').textContent=[x.brand,x.color].filter(Boolean).join(' · ')
+   label.onclick=()=>zoom(x);active(label,false)
+   links.set(x,{label})
+  }
+  function unit(x,role,cx,y,w,h){
+   if(!x)return
+   const b=append(stage,'button','fit-unit'),img=append(b,'img')
+   b.type='button';b.dataset.role=role
+   b.style.cssText='left:'+(cx-w/2)+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%'
+   b.setAttribute('aria-label','Увеличить · '+name(x));active(b,false)
+   b.onclick=()=>zoom(x);img.src=rackPic(x.n);img.alt=x.name;img.draggable=false
+   links.get(x).image=b
+  }
+  const top=items.find(x=>x.shape==='tracksuit')||items.find(x=>!bottoms(x)&&!shelf(x))
+  const bottom=items.find(bottoms),foot=items.find(x=>x.cat==='Обувь')
+  const extras=items.filter(x=>![top,bottom,foot].includes(x))
+  if(!top||(!bottom&&top.shape!=='tracksuit')||extras.length>3){
+   // Для произвольного набора (например, двух курток) показываем все вещи рядом.
+   const cols=items.length<=4?2:3,rows=Math.ceil(items.length/cols)
+   items.forEach((x,i)=>{
+    const row=Math.floor(i/cols),size=Math.min(cols,items.length-row*cols)
+    unit(x,'tile',50+(i%cols-(size-1)/2)*97/cols,5+row*90/rows,90/cols,85/rows)
+   })
+   return
+  }
+  const center=extras.length?33:50,short=bottom?.shape==='shorts',long=/^(coat|trench)$/.test(top.shape)
+  const waist=short?48:41
+  unit(bottom,'bottom',center,waist-3,44,short?32:foot?48:57)
+  unit(foot,'foot',center,short?79:86,32,short?16:12)
+  const hem=bottom?waist+(long?9:0):foot?85:96
+  unit(top,'top',center,short?7:2,extras.length?60:69,hem-(short?7:2))
+  extras.forEach((x,i)=>{
+   const zone=83/extras.length,cy=5+(i+.5)*zone-(extras.length===1?9:0)
+   const h=Math.min(zone-3,shelf(x)?22:47)
+   unit(x,'extra',81,cy-h/2,32,h)
+  })
+ }
+ function release(){
+  sequence++
+  download.removeAttribute('href')
+  download.setAttribute('aria-disabled','true')
+  $('shareSpread').hidden=true
+  if(objectURL)URL.revokeObjectURL(objectURL)
+  objectURL='';file=null
+ }
+ function notice(msg){
+  $('spreadNotice').textContent=msg
+  $('spreadNotice').hidden=!msg
+ }
+ async function draw(){
+  release();notice('')
+  const ticket=sequence,l=current(),no=outfits.indexOf(l)+1
+  canvas.hidden=true
+  active($('paperSpread'),mode==='paper');active($('inkSpread'),mode==='ink')
+  try{
+   if(!await drawEditorialLook(canvas,l,no,mode)||ticket!==sequence)return
+   canvas.hidden=false;canvas.setAttribute('aria-label','Коллаж «'+l.name+'»')
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+   if(ticket!==sequence)return
+   if(!blob)throw Error('Не удалось сохранить изображение')
+   objectURL=URL.createObjectURL(blob)
+   download.href=objectURL;download.download=(no?'Образ '+no+' — ':'')+l.name+'.png'
+   download.setAttribute('aria-disabled','false')
+   if(navigator.share&&navigator.canShare&&window.File){
+    file=new File([blob],download.download,{type:blob.type})
+    $('shareSpread').hidden=!navigator.canShare({files:[file]})
+   }
+  }catch(e){
+   if(ticket===sequence)notice(canvas.hidden?'Не удалось загрузить вещи. Выбери образ ещё раз.':'Для сохранения удерживай изображение пальцем.')
+  }
+ }
+ $('shareSpread').onclick=async()=>{
+  if(!file)return
+  try{await navigator.share({files:[file]})}
+  catch(e){if(e.name!=='AbortError')notice('Сохрани картинку и отправь её из галереи.')}
+ }
+ function heart(){
+  const state=liked.has(signature(current()))
+  active(like,state)
+  like.setAttribute('aria-label',state?'Убрать из избранного':'В избранное')
+ }
+ function render(){
+  const l=current(),one=choices.length===1
+  modal.classList.toggle('with-cover',cover)
+  active($('tabCollage'),cover);active($('tabFit'),!cover)
+  stage.hidden=list.hidden=cover
+  $('spreadTools').hidden=!cover
+  $('atelierScene').textContent=l.custom?mixQuantity(l.ids.length):locationNames[origin==='studio'&&$('occasion').value||l.use[0]]+' · '+weatherNames[l.weather]
+  $('atelierTitle').textContent=l.name
+  $('atelierWhy').textContent=l.custom?'Собрано из вещей на вешалке и полках.':l.why
+  $('atelierCount').textContent=one?mixQuantity(l.ids.length):((index+1)+' из '+choices.length)
+  $('atelierPrev').hidden=$('atelierNext').hidden=one
+  heart()
+  if(cover){draw();return}
+  release();notice('');canvas.hidden=true
+  flatLay(l)
+ }
+ function step(n){
+  if(choices.length<=1)return
+  index=wrapIndex(index+n,choices.length);render()
+ }
+ async function start(group,at,from,asCover=false){
+  if(!group.length||modal.open||entering)return
+  entering=true
+  choices=group.slice();index=Math.max(0,at);cover=asCover;origin=from
+  // На телефонах без системного полноэкранного режима диалог занимает всю видимую область.
+  if(!fsEl()&&request&&document.fullscreenEnabled!==false){
+   try{
+    await request.call(document.documentElement)
+    expanded=!!fsEl()
+   }catch(e){expanded=false}
+  }
+  entering=false
+  modal.showModal();render()
+ }
+ function close(){
+  if(!modal.open)return
+  modal.close()
+ }
+ modal.onclose=()=>{
+  release()
+  if(expanded&&fsEl()){
+   try{Promise.resolve((document.exitFullscreen||document.webkitExitFullscreen).call(document)).catch(()=>{})}catch(e){}
+  }
+  expanded=false
+  if(origin==='studio'||onlyLiked)filterLooks(origin==='studio'?current():shownLooks[lookAt])
+  if(onRack()){paintMix();paintMatches()}
+  choices=[];stage.replaceChildren();list.replaceChildren();down=null
+ }
+ modal.onkeydown=e=>{
+  e.stopPropagation()
+  if(e.altKey||e.metaKey||e.ctrlKey)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+ }
+ $('closeAtelier').onclick=close
+ $('atelierPrev').onclick=()=>step(-1)
+ $('atelierNext').onclick=()=>step(1)
+ $('tabCollage').onclick=()=>{cover=true;render()}
+ $('tabFit').onclick=()=>{cover=false;render()}
+ $('paperSpread').onclick=()=>{mode='paper';draw()}
+ $('inkSpread').onclick=()=>{mode='ink';draw()}
+ like.onclick=()=>{
+  const l=current(),key=signature(l)
+  if(l.custom&&!customLooks.some(v=>signature(v)===key))customLooks.unshift(l)
+  if(liked.has(key))liked.delete(key);else liked.add(key)
+  try{localStorage.setItem(likedKey,JSON.stringify([...liked]));persistent=true}catch(e){persistent=false}
+  heart();reflectFav()
+ }
+ page.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return
+  down={x:e.clientX,y:e.clientY,id:e.pointerId}
+ })
+ page.addEventListener('pointercancel',()=>{down=null})
+ page.addEventListener('pointerup',e=>{
+  if(!down||down.id!==e.pointerId)return
+  const dx=e.clientX-down.x,dy=e.clientY-down.y
+  down=null
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){
+   swipeTime=performance.now();step(dx<0?1:-1)
+  }
+ })
+ const fromRack=asCover=>start(outfits.filter(l=>l.ids.includes(rackCurrent().n)),0,'rack',asCover)
+ $('tryRack').onclick=()=>fromRack(false)
+ $('coverRack').onclick=()=>fromRack(true)
+ $('tryLook').onclick=()=>start(shownLooks,lookAt,'studio')
+ $('coverLook').onclick=()=>start(shownLooks,lookAt,'studio',true)
+ return {draft:()=>start([matchDraft()||makeMix(draftIds)],0,'draft')}
+})()
+let installChoice=null
+if(navigator.standalone)$('installHelp').hidden=true
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();installChoice=event;$('installNow').hidden=false
+})
+$('installNow').onclick=async()=>{
+ if(!installChoice)return
+ const prompt=installChoice;installChoice=null;$('installNow').hidden=true
+ try{await prompt.prompt()}catch(e){}
+}
+window.addEventListener('appinstalled',()=>{$('installHelp').hidden=true})
 
 initLooks()
 filterLooks()
